@@ -18,4 +18,3 @@
 
 - [Data Sources and API Behavior](Data-Sources-and-API-Behavior)
 - [API Reference Summary](API-Reference-Summary)
-

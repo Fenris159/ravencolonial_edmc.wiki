@@ -23,17 +23,17 @@ This wiki is organized by what you are trying to do in-game.
 
 - [Data Sources and API Behavior](Data-Sources-and-API-Behavior) - which data comes from journals, EDMC state, CAPI, local cache, or RavenColonial.
 - [API Reference Summary](API-Reference-Summary) - practical endpoint summary for this plugin.
-- [Maintainer Guide](Maintainer-Guide) - release, localization, Bandit, and documentation notes.
 
 ## Current Release
 
-Current plugin version: **1.7.7**
+Current plugin version: **1.7.8**
 
-Main v1.7.7 focus:
+Main v1.7.8 focus:
 
-- Active-project Fleet Carriers are eligible for cargo updates when their `marketId` appears on the commander's active project data.
-- Fleet Carrier overlay cargo uses safer local cache ownership. Missing manifests show `sync` instead of false negative deficits.
-- A carrier manifest refresh button beside the carrier dropdown can reload one selected carrier, or all linked carriers when **All** is selected, with a live 60-second cooldown.
-- Plan-location refresh data is scoped to the current system so a stale dropdown cannot accidentally link a project from another system.
+- Empty build-project search failures still show the popup, but the dropdown stays on `Please Refresh` instead of switching to `Build projects error`.
+- Normal overlay refresh failures can fall back to `No Build Projects` when the current system is known, keeping the status line non-modal.
+- The overlay failure path no longer interrupts the main UI status flow during a bad search or refresh.
+- The main plugin panel can be collapsed with the chevron at the right edge of the plugin header when you want more room on screen.
+- Fleet Carrier jump countdown lines can appear in the overlay footer during a scheduled jump, showing departure timing and the pad-lockdown / jump-initiation / cooldown stages.
 
 For full release history, see the repository [CHANGELOG.md](https://github.com/Fenris159/ravencolonial_edmc/blob/main/CHANGELOG.md).
