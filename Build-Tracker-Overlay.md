@@ -61,6 +61,8 @@ The footer shows:
 
 Trip estimates use the current ship cargo capacity known to EDMC.
 
+If a tracked Fleet Carrier has an active jump request, the overlay footer can also show jump countdown lines such as departure timing, pad lockdown, jump initiation, and post-jump cooldown.
+
 ## Fleet Carrier Column
 
 When carrier tracking is enabled:
@@ -107,7 +109,7 @@ The HUD uses:
 | Symptom | Check |
 |---|---|
 | No overlay appears | Confirm EDMCModernOverlay is installed, enabled, and can draw its own test overlay. |
-| Dropdown says Please Refresh | Press overlay refresh after the commander and system context are loaded. |
-| No Build Projects | The refreshed system has no active build rows. |
+| Dropdown says Please Refresh | Press overlay refresh after the commander and system context are loaded. If Search fails, the popup still appears but the dropdown stays on this label. |
+| No Build Projects | The refreshed system has no active build rows, or a known-system refresh failed and fell back to this stable state. |
 | FC column says sync | Use the carrier refresh button or wait for a context-allowed manifest seed. |
 | Capacity footer missing | The selected carrier has no matching local `freeSpace` cache entry. |

@@ -60,4 +60,4 @@ That keeps the RavenColonial active project aligned with the in-game constructio
 | Please Refresh | No plan-location data has been loaded for the current system yet. |
 | No Orbitals | You are not the architect and there are no eligible orbital plan rows. |
 | No Plans Avail | No available plan rows were returned for this context. |
-| Build projects error | The refresh failed or returned data the plugin could not use. |
+| Build projects error | Legacy error text used by older builds; current overlay search failures should leave the dropdown on `Please Refresh` and show the popup instead. |

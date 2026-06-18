@@ -20,7 +20,7 @@ Links:
 Download the release asset named like:
 
 ```text
-RavenColonial_EDMC-v1.7.7.zip
+RavenColonial_EDMC-v1.7.8.zip
 ```
 
 Extract the folder named `RavenColonial_EDMC` into EDMC's plugins folder, then restart EDMC.

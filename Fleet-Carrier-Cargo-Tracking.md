@@ -94,6 +94,19 @@ is called once for each linked carrier in the picker.
 
 After clicking, the button is disabled for 60 seconds and shows a live countdown.
 
+## Fleet Carrier Jump Countdown
+
+When the plugin sees a carrier jump request, the overlay can show a countdown block in its footer for that carrier.
+
+The lines are localized and can include:
+
+- departure timing
+- landing pad lockdown timing
+- jump initiation timing
+- post-jump cooldown timing
+
+These lines are informational only. They do not change cargo tracking or manifest refresh behavior.
+
 ## Owner Capacity Cache
 
 The selected-carrier capacity footer uses local owner-visible free-space data.

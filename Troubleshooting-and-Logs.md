@@ -43,7 +43,7 @@ On Linux, compositor/window-manager behavior can prevent overlay drawing. Test E
 
 ## Build Dropdown Says Please Refresh
 
-This means no build rows are currently loaded.
+This means no build rows are currently loaded yet.
 
 Try:
 
@@ -51,6 +51,10 @@ Try:
 2. Press the overlay refresh button.
 3. If Search is enabled, confirm the typed system name is correct.
 4. If the system changed, refresh again.
+
+If Search fails with an empty query, the popup still appears, but the dropdown should stay on `Please Refresh` instead of switching to `Build projects error`.
+
+If a normal refresh fails while the current system is known, the dropdown may fall back to `No Build Projects` instead of interrupting the UI.
 
 ## Plan Dropdown Clears After System Change
 
