@@ -7,7 +7,7 @@ This guide is for commanders installing RavenColonial EDMC for the first time.
 1. EDMarketConnector installed and working.
 2. A RavenColonial account and API key.
 3. The latest RavenColonial EDMC release ZIP from GitHub.
-4. Optional but recommended for the in-game HUD: EDMCModernOverlay.
+4. Optional for the in-game HUD: EDMCModernOverlay. The Popout Tracker works without it.
 
 Links:
 
@@ -20,7 +20,7 @@ Links:
 Download the release asset named like:
 
 ```text
-RavenColonial_EDMC-v1.7.8.zip
+RavenColonial_EDMC-v1.8.0.zip
 ```
 
 Extract the folder named `RavenColonial_EDMC` into EDMC's plugins folder, then restart EDMC.
@@ -51,7 +51,7 @@ The API key is required for authenticated writes such as creating or linking pro
 2. Start EDMC or press EDMC update after the game is loaded.
 3. Confirm the plugin status line says `Ravencolonial: Ready`.
 4. Dock at a colonization construction ship or completed site when you want to create, link, or update a project.
-5. If using the overlay, confirm EDMCModernOverlay is installed and enabled.
+5. If using the in-game overlay, confirm EDMCModernOverlay is installed and enabled. If using **Popout Tracker**, no overlay dependency is required.
 
 ## Basic Terms
 
@@ -61,7 +61,8 @@ The API key is required for authenticated writes such as creating or linking pro
 | Plan location | A planned site row from RavenColonial before it is linked to an in-game construction dock. |
 | Link Build Location | Connects a planned RavenColonial location to the construction ship where you are docked. |
 | Create Build Project | Creates a new project from the docked construction depot snapshot. |
-| Track All | Overlay mode that aggregates all active build projects from the refreshed list. |
+| Track All | Tracker mode that aggregates all active build projects from the refreshed list. |
+| Popout Tracker | EDMC-dark secondary window that shows the same build tracker table without EDMCModernOverlay. |
 | FC cargo tracking | Optional overlay and cargo-sync behavior for linked Fleet Carriers. |
 
 ## Normal Daily Use
@@ -74,9 +75,10 @@ For construction work:
 4. Deliver cargo normally.
 5. The plugin reports construction contribution history and updates remaining project need from journal depot data.
 
-For overlay work:
+For tracker work:
 
-1. Enable the overlay row.
+1. Check **Enable Overlay** for the in-game HUD, or **Popout Tracker** for the EDMC window.
 2. Refresh build projects for the current system or searched system.
 3. Select one project or **Track All**.
 4. Optionally enable carrier tracking and select **All** or a callsign.
+5. In the popout, use the copy button when you want Discord-friendly fixed-width text for squad coordination.

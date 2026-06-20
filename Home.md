@@ -15,7 +15,7 @@ This wiki is organized by what you are trying to do in-game.
 
 - [Build Project Workflow](Build-Project-Workflow) - create, link, open, and update construction projects from EDMC.
 - [Plan Locations and Linking](Plan-Locations-and-Linking) - how the plan-location dropdown works and why it is system-scoped.
-- [Build Tracker Overlay](Build-Tracker-Overlay) - the on-screen Need, Ship, and FC table.
+- [Build Tracker Overlay and Popout](Build-Tracker-Overlay) - the Need, Ship, and FC table in-game or in an EDMC popout window.
 - [Track All Overlay Mode](Track-All-Overlay-Mode) - aggregate every refreshed active build project.
 - [Fleet Carrier Cargo Tracking](Fleet-Carrier-Cargo-Tracking) - linked carriers, active-project carriers, local caches, and manual manifest refresh.
 
@@ -26,14 +26,14 @@ This wiki is organized by what you are trying to do in-game.
 
 ## Current Release
 
-Current plugin version: **1.7.8**
+Current plugin version: **1.8.0**
 
-Main v1.7.8 focus:
+Main v1.8.0 focus:
 
-- Empty build-project search failures still show the popup, but the dropdown stays on `Please Refresh` instead of switching to `Build projects error`.
-- Normal overlay refresh failures can fall back to `No Build Projects` when the current system is known, keeping the status line non-modal.
-- The overlay failure path no longer interrupts the main UI status flow during a bad search or refresh.
-- The main plugin panel can be collapsed with the chevron at the right edge of the plugin header when you want more room on screen.
-- Fleet Carrier jump countdown lines can appear in the overlay footer during a scheduled jump, showing departure timing and the pad-lockdown / jump-initiation / cooldown stages.
+- **Popout Tracker** opens the build tracker in an EDMC-dark secondary window without requiring EDMCModernOverlay.
+- **Enable Overlay** and **Popout Tracker** are mutually exclusive; the active mode keeps the same refresh, search, Track All, and carrier controls available.
+- The popout uses the bundled Oxanium font where supported, remembers its window position, resizes when tracker contents change, and can appear on the taskbar.
+- The popout title bar includes a copy button for Discord-friendly fixed-width tracker text.
+- The copied Discord table omits the Ship column, the "trips in this ship" row, and Fleet Carrier jump-timer rows, while keeping FC deficit text when available.
 
 For full release history, see the repository [CHANGELOG.md](https://github.com/Fenris159/ravencolonial_edmc/blob/main/CHANGELOG.md).

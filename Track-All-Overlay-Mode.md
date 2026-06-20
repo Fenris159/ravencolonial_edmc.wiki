@@ -1,17 +1,19 @@
-# Track All Overlay Mode
+# Track All Tracker Mode
 
-Track All aggregates every active build project from the refreshed overlay build list.
+Track All aggregates every active build project from the refreshed tracker build list.
 
 Use it when you want one combined shopping or hauling view for a system instead of switching between projects one at a time.
 
 ## How to Use Track All
 
-1. Enable the overlay.
+1. Check **Enable Overlay** or **Popout Tracker**.
 2. Refresh build projects for the current system or searched system.
 3. Open **Select Build Project**.
 4. Choose **Track All**.
 
 Track All appears as the first selectable row after the placeholder when active build projects exist.
+
+Track All works in both output modes. **Enable Overlay** draws the table through EDMCModernOverlay; **Popout Tracker** draws the same aggregate table in the EDMC-dark popout window.
 
 ## What It Aggregates
 
@@ -62,3 +64,7 @@ If another commander changes a project while you are elsewhere, press refresh wh
 ## Limits
 
 Track All only knows about projects from the refreshed list. It does not search the whole galaxy and it does not poll continuously.
+
+## Discord Copy in Popout Mode
+
+When Track All is shown in the popout, the title-bar copy button exports the aggregate tracker as a Discord-friendly fixed-width code block. The copied text omits the Ship column, the "trips in this ship" footer, and Fleet Carrier jump-timer rows, but keeps the FC deficit line when carrier data is available.

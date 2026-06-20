@@ -33,8 +33,8 @@ Use stealth settings when you want local plugin behavior but do not want that da
 
 | Setting | Effect |
 |---|---|
-| Overlay Theme | Chooses colors for the in-game HUD. |
-| Overlay dependency | Shows whether EDMCModernOverlay is required and where to install it. |
+| Overlay Theme | Chooses tracker text colors for the in-game HUD and popout. The popout window chrome stays EDMC-dark. |
+| Overlay dependency | Shows whether EDMCModernOverlay is installed for the in-game HUD path. Popout Tracker does not require it. |
 | Install overlay fonts | Installs the bundled Oxanium font into EDMCModernOverlay and applies the compatibility setup. |
 
 The main EDMC tab also has overlay controls:
@@ -42,12 +42,15 @@ The main EDMC tab also has overlay controls:
 | Control | Effect |
 |---|---|
 | Enable Overlay | Enables the build tracker row and HUD output. |
-| Always On | Keeps the HUD visible while undocked. |
+| Popout Tracker | Opens the same tracker layout in an EDMC-dark secondary window. Hidden while Enable Overlay is active. |
+| Always On | Keeps the HUD visible while undocked. Hidden in popout mode. |
 | Search | Allows typing a system name instead of using the current system. |
 | Select Build Project | Chooses one active build project or Track All. |
 | Enable Carrier Tracking | Adds the FC column and carrier footer behavior. |
 | Fleet Carrier dropdown | Chooses All linked carriers or one callsign. |
 | Carrier refresh button | Reloads selected carrier cargo, or every linked carrier when All is selected. |
+
+The popout remembers its last window position, resizes when tracker content changes, and includes a title-bar copy button. The copy format is designed for Discord code blocks: it omits the Ship column, the "trips in this ship" row, and FC jump-timer rows, while keeping FC deficit text when available.
 
 ## Where Settings Are Saved
 

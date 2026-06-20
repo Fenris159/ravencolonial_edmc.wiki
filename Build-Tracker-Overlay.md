@@ -1,6 +1,6 @@
-# Build Tracker Overlay
+# Build Tracker Overlay and Popout
 
-The build tracker overlay is an optional in-game HUD powered by EDMCModernOverlay.
+The build tracker is an optional project table that can render either as an in-game HUD powered by EDMCModernOverlay or as an EDMC-dark **Popout Tracker** window.
 
 It shows a table of project needs and your available cargo.
 
@@ -11,22 +11,26 @@ It shows a table of project needs and your available cargo.
 ## Requirements
 
 1. EDMC running with RavenColonial EDMC enabled.
-2. EDMCModernOverlay installed and enabled.
-3. Elite Dangerous in borderless or windowed mode.
+2. For the in-game HUD only: EDMCModernOverlay installed and enabled.
+3. For the in-game HUD only: Elite Dangerous in borderless or windowed mode.
 
 Linux note: test EDMCModernOverlay by itself first. Some Linux desktop environments need compositor or window-manager tuning before any overlay can draw.
 
-## Enable the Overlay
+The **Popout Tracker** does not require EDMCModernOverlay. It opens a separate EDMC-dark window with the same tracker layout and can be easier to find because it appears on the taskbar where the platform supports separate tool windows.
+
+## Enable the Tracker
 
 On the RavenColonial EDMC tab:
 
-1. Check **Enable Overlay**.
-2. Optionally check **Always On**.
+1. Check **Enable Overlay** for the in-game HUD, or **Popout Tracker** for the secondary window.
+2. In overlay mode, optionally check **Always On**.
 3. Press the overlay refresh button, or plan-location refresh, to load build rows.
 4. Choose a build project or **Track All**.
 5. Optionally enable **Enable Carrier Tracking**.
 
-Uncheck **Enable Overlay** to disable the overlay controls and clear the HUD.
+**Enable Overlay** and **Popout Tracker** are mutually exclusive. When one mode is active, the other checkbox is hidden. In popout mode, **Always On** is hidden because the tracker is a normal window.
+
+Uncheck **Enable Overlay** to clear the HUD. Uncheck **Popout Tracker** or close the popout window to close the window and return the row to its normal state.
 
 ## Overlay Columns
 
@@ -38,6 +42,8 @@ Uncheck **Enable Overlay** to disable the overlay controls and clear the HUD.
 | FC | Optional Fleet Carrier surplus or deficit from the local FC manifest cache. |
 
 The Ship column is local-only. It does not come from RavenColonial.
+
+In the popout, the numeric header is spaced as `Need/Ship/FC` so the columns stay readable in the narrower window.
 
 ## Assignment Column
 
@@ -94,7 +100,9 @@ After clicking, the button becomes disabled and shows a live 60-second countdown
 
 The plugin bundles Oxanium and installs it into EDMCModernOverlay when available. Restart EDMC after first install so the overlay client reloads the font.
 
-Overlay themes are selected in **File -> Settings -> RavenColonial_EDMC**.
+The popout also tries to use the bundled Oxanium font through Tk. If the platform cannot register it, the popout falls back to EDMC's default font.
+
+Overlay themes are selected in **File -> Settings -> RavenColonial_EDMC**. The selected tracker text colors apply to the HUD and popout, but the popout window chrome and body always use an EDMC-dark style.
 
 The HUD uses:
 
@@ -104,11 +112,30 @@ The HUD uses:
 - alternating row bands
 - vertical rules between numeric columns
 
+The popout uses the same rows, colors, row bands, and footer text as the HUD. It dynamically resizes when the selected project, Track All totals, carrier column, or footer lines change, and it remembers its last position across toggles and EDMC restarts.
+
+## Popout Copy Button
+
+The popout title bar includes a copy button next to **Popout Tracker**.
+
+Click it to copy the current tracker as a Discord-friendly fixed-width code block wrapped in triple backticks. Paste directly into Discord to keep commodity columns aligned.
+
+The copied output intentionally omits:
+
+- the **Ship** column
+- the "trips in this ship" footer row
+- Fleet Carrier jump-timer rows
+
+If carrier tracking has usable data, the copy keeps the FC deficit line so other commanders can see what still needs to be staged or moved from carriers.
+
 ## Troubleshooting
 
 | Symptom | Check |
 |---|---|
 | No overlay appears | Confirm EDMCModernOverlay is installed, enabled, and can draw its own test overlay. |
+| Popout window closed | The Popout Tracker checkbox turns off and the main-tab tracker controls return to their normal inactive state. |
+| Popout opens in an old position | Move it to the preferred spot; the last position is remembered. |
+| Discord copy omits Ship or jump timer rows | This is intentional. The copy format is for shared project need and FC deficit text. |
 | Dropdown says Please Refresh | Press overlay refresh after the commander and system context are loaded. If Search fails, the popup still appears but the dropdown stays on this label. |
 | No Build Projects | The refreshed system has no active build rows, or a known-system refresh failed and fell back to this stable state. |
 | FC column says sync | Use the carrier refresh button or wait for a context-allowed manifest seed. |

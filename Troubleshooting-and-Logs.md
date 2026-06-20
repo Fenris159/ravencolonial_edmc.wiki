@@ -8,7 +8,7 @@ Use this page when the plugin does not behave as expected.
 2. Confirm the RavenColonial plugin tab shows `Ravencolonial: Ready`.
 3. Confirm your RavenColonial API key is saved in plugin settings.
 4. Restart EDMC after installing or updating the plugin.
-5. If using the overlay, confirm EDMCModernOverlay can draw its own test overlay.
+5. If using the in-game overlay, confirm EDMCModernOverlay can draw its own test overlay. Popout Tracker does not require EDMCModernOverlay.
 
 ## Log Locations
 
@@ -40,6 +40,20 @@ Check:
 - The overlay row is enabled in the main plugin tab.
 
 On Linux, compositor/window-manager behavior can prevent overlay drawing. Test EDMCModernOverlay independently before debugging RavenColonial overlay payloads.
+
+If you only need the tracker table, use **Popout Tracker**. It opens an EDMC-dark window, can appear on the taskbar where supported, and avoids the external overlay stack.
+
+## Popout Tracker Issues
+
+If the popout does not appear:
+
+1. Confirm **Enable Overlay** is not active. The two tracker modes are mutually exclusive.
+2. Check **Popout Tracker** again after EDMC has a commander and system context.
+3. Restart EDMC after updating plugin files; Python modules are loaded at startup.
+
+If the popout opens in an inconvenient location, move it once. The plugin remembers the last position across toggles and EDMC restarts.
+
+If copied Discord text is missing the Ship column, "trips in this ship", or jump-timer lines, that is expected. The copy format is intended for shared project need and carrier deficit information, not local hold state or live timer rows.
 
 ## Build Dropdown Says Please Refresh
 
