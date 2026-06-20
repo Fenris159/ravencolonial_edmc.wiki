@@ -18,6 +18,8 @@ Linux note: test EDMCModernOverlay by itself first. Some Linux desktop environme
 
 The **Popout Tracker** does not require EDMCModernOverlay. It opens a separate EDMC-dark window with the same tracker layout and can be easier to find because it appears on the taskbar where the platform supports separate tool windows.
 
+<img src="images/ravencolonial-popout-tracker-window.png" alt="Popout Tracker window beside EDMC" width="520">
+
 ## Enable the Tracker
 
 On the RavenColonial EDMC tab:
@@ -119,6 +121,8 @@ The popout uses the same rows, colors, row bands, and footer text as the HUD. It
 The popout title bar includes a copy button next to **Popout Tracker**.
 
 Click it to copy the current tracker as a Discord-friendly fixed-width code block wrapped in triple backticks. Paste directly into Discord to keep commodity columns aligned.
+
+<img src="images/ravencolonial-discord-copy-example.png" alt="Discord-friendly pasted Popout Tracker text" width="520">
 
 The copied output intentionally omits:
 
