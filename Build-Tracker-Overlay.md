@@ -4,9 +4,9 @@ The build tracker is an optional project table that can render either as an in-g
 
 It shows a table of project needs and your available cargo.
 
-![RavenColonial overlay controls](images/ravencolonial-plugin-overlay-controls.png)
+<img src="images/ravencolonial-plugin-overlay-controls.png" alt="RavenColonial overlay controls" width="291">
 
-![RavenColonial build overlay preview](images/ravencolonial-build-overlay-preview.png)
+<img src="images/ravencolonial-build-overlay-preview.png" alt="RavenColonial build overlay preview" width="338">
 
 ## Requirements
 
