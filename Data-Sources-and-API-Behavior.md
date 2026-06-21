@@ -29,6 +29,18 @@ Important events:
 | `ColonisationContribution` | Commander contribution history. |
 | `CarrierStats` style data | Owner free-space cache when available. |
 
+## What Comes From Supported EDMC CAPI Hooks
+
+The plugin uses only supported EDMC Companion hook payloads:
+
+| Hook | Use |
+|---|---|
+| `cmdr_data` | Commander identity hints and optional profile/cache data. |
+| `cmdr_data_legacy` | Legacy-galaxy profile/cache data. |
+| `capi_fleetcarrier` | Owner-visible Fleet Carrier capacity and cargo snapshots when available. |
+
+The plugin does not use the unsupported Companion `/squadron` endpoint. Squadron Fleet Carrier behavior remains journal-driven through linked `marketId` values and `StationServices` / `squadronBank` signals.
+
 ## Construction Need vs Contribution History
 
 The plugin keeps remaining need and commander history separate.
@@ -123,5 +135,7 @@ The plugin does not continuously poll RavenColonial for overlay redraws.
 The plugin does not use overlay carrier selection alone to decide whether to PATCH cargo.
 
 The plugin does not use `POST /api/project/{buildId}/supply/{cmdr}` for journal-driven construction deliveries.
+
+The plugin does not call the unsupported Companion `/squadron` endpoint.
 
 The plugin does not currently write Fleet Carrier metadata or location routes during normal cargo sync.

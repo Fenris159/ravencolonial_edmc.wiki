@@ -59,7 +59,7 @@ Settings:
 | Setting | Default | Behavior |
 |---|---:|---|
 | Check for updates on startup | On | Checks GitHub for a newer release after startup. |
-| Automatically install updates | Off | Downloads and installs a newer release without opening the browser. |
+| Automatically install updates | Off | Downloads and stages a newer release without opening the browser, then installs it during EDMC shutdown/restart. |
 | Include pre-release versions | Off | Allows beta or release-candidate builds when checking. |
 
 When auto-update is off and a newer release exists, the plugin shows an update banner with:
@@ -73,12 +73,19 @@ When auto-update is off and a newer release exists, the plugin shows an update b
 The updater:
 
 - downloads the release ZIP in the background
+- verifies GitHub's SHA-256 release asset digest when GitHub provides one
 - extracts it to a temporary folder
-- moves the current plugin to a `.backup.disabled` folder
-- moves the new plugin into place
-- restores the old plugin if installation fails
+- validates the extracted plugin tree
+- copies the new version to a disabled staging folder named like `RavenColonial_EDMC-vX.Y.Z.staged.disabled`
+- leaves the live plugin folder untouched if download, validation, or staging fails
+- promotes the staged folder during EDMC shutdown after plugin resources are released
+- moves the previous live plugin to a `.backup.disabled` folder only during shutdown promotion
+- restores the backup if promotion fails after the live folder was moved
+- deletes the backup after the promoted tree is validated
 
-Restart EDMC after an update so Python reloads the plugin files.
+Restart EDMC after an update prompt so Python unloads the old plugin and the staged update can be promoted.
+
+The `.disabled` suffix prevents EDMC from loading staged or backup folders as duplicate plugins.
 
 ## Correct Release ZIP Layout
 

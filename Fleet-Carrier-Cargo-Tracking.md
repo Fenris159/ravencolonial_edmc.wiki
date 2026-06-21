@@ -58,7 +58,7 @@ The overlay uses a local per-market cargo manifest map.
 Sources include:
 
 - RavenColonial server snapshots
-- CAPI snapshots when freshness checks allow them
+- supported EDMC CAPI snapshots (`capi_fleetcarrier`) when freshness checks allow them
 - journal cargo deltas
 - manual carrier manifest refreshes
 
@@ -130,3 +130,9 @@ If no matching capacity cache exists, the row is hidden.
 ## Stealth Mode
 
 If **Stealth: Fleet Carrier data** is enabled, the plugin does not send Fleet Carrier commodity or CAPI cargo sync to RavenColonial.
+
+## Squadron Carriers
+
+Squadron Fleet Carrier tracking is journal-driven. The plugin does not call the unsupported Companion `/squadron` endpoint.
+
+The squadron path uses the same linked `marketId` eligibility as other carriers and detects squadron carrier context from journal services such as `squadronBank`. Market trades, cargo transfers, and the guarded squadron cargo resync path can still update eligible carrier cargo when stealth mode is off.

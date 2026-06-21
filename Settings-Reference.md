@@ -26,8 +26,10 @@ Use stealth settings when you want local plugin behavior but do not want that da
 | Setting | Effect |
 |---|---|
 | Check for updates on startup | Checks GitHub releases after EDMC starts. |
-| Automatically install updates | Installs a newer release automatically, then asks for an EDMC restart. |
+| Automatically install updates | Downloads and stages a newer release, then promotes it during EDMC shutdown/restart after plugin resources are released. |
 | Include pre-release versions | Allows prerelease builds in update checks. |
+
+The plugin warns in the status/error path if the running EDMC version is below the tested minimum, **6.1.2**, or is later marked as known-incompatible.
 
 ## Overlay Settings
 

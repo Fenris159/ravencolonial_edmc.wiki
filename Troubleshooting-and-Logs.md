@@ -29,6 +29,14 @@ Typical Linux paths:
 
 When reporting an issue, attach the RavenColonial issue log if it exists.
 
+If `RavenColonial_EDMC.log` is missing because the plugin folder is read-only or issue-log initialization failed, use the EDMC main log instead. Startup will log a fallback hint there.
+
+## EDMC Version Warning
+
+RavenColonial EDMC is tested against EDMC **6.1.2** and newer.
+
+If the plugin warns that EDMC is below the tested minimum, update EDMC first, then restart EDMC and check the plugin again. The warning is advisory unless the release notes identify a specific EDMC version as known-incompatible.
+
 ## Overlay Does Not Appear
 
 Check:

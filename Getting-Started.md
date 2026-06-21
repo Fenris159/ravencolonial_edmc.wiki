@@ -4,7 +4,7 @@ This guide is for commanders installing RavenColonial EDMC for the first time.
 
 ## What You Need
 
-1. EDMarketConnector installed and working.
+1. EDMarketConnector installed and working. RavenColonial EDMC is tested against EDMC **6.1.2** and newer.
 2. A RavenColonial account and API key.
 3. The latest RavenColonial EDMC release ZIP from GitHub.
 4. Optional for the in-game HUD: EDMCModernOverlay. The Popout Tracker works without it.
@@ -20,7 +20,7 @@ Links:
 Download the release asset named like:
 
 ```text
-RavenColonial_EDMC-v1.8.0.zip
+RavenColonial_EDMC-v1.8.1.zip
 ```
 
 Extract the folder named `RavenColonial_EDMC` into EDMC's plugins folder, then restart EDMC.

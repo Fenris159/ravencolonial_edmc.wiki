@@ -26,14 +26,15 @@ This wiki is organized by what you are trying to do in-game.
 
 ## Current Release
 
-Current plugin version: **1.8.0**
+Current plugin version: **1.8.1**
 
-Main v1.8.0 focus:
+Main v1.8.1 focus:
 
-- **Popout Tracker** opens the build tracker in an EDMC-dark secondary window without requiring EDMCModernOverlay.
-- **Enable Overlay** and **Popout Tracker** are mutually exclusive; the active mode keeps the same refresh, search, Track All, and carrier controls available.
-- The popout uses the bundled Oxanium font where supported, remembers its window position, resizes when tracker contents change, and can appear on the taskbar.
-- The popout title bar includes a copy button for Discord-friendly fixed-width tracker text.
-- The copied Discord table omits the Ship column, the "trips in this ship" row, and Fleet Carrier jump-timer rows, while keeping FC deficit text when available.
+- **EDMC version advisory** warns when EDMC is below the tested minimum, **6.1.2**, or matches a known-incompatible version.
+- **Safer custom auto-update** downloads and validates updates into a disabled staging folder, then promotes them during EDMC shutdown after plugin resources are released.
+- **Release digest verification** checks GitHub SHA-256 asset metadata when GitHub provides it.
+- **Windows lock handling** retries short-lived folder rename failures and keeps the live plugin folder untouched when staging or shutdown backup rename cannot start.
+- **Supported data paths** use EDMC-supported commander and CAPI hooks, remove the redundant unsupported Companion `/squadron` fetch, and keep squadron carrier tracking journal-driven through linked `marketId` and `squadronBank`.
+- **Shutdown-safe UI scheduling** routes worker-thread UI callbacks through guarded Tk scheduling so shutdown/destroyed widgets do not produce updater or overlay crashes.
 
 For full release history, see the repository [CHANGELOG.md](https://github.com/Fenris159/ravencolonial_edmc/blob/main/CHANGELOG.md).
