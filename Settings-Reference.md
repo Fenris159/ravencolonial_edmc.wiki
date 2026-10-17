@@ -15,7 +15,7 @@ Stealth settings reduce what the plugin sends to RavenColonial.
 
 | Setting | Effect |
 |---|---|
-| Stealth: Fleet Carrier data | Stops Fleet Carrier commodity and CAPI cargo sync to RavenColonial. |
+| Stealth: Fleet Carrier data | Stops automatic journal/CAPI Fleet Carrier cargo sync to RavenColonial. Manually saving Edit Carrier Manifest still writes the entered totals. |
 | Stealth: commander ship cargo | Stops sending the current ship cargo hold and loadout snapshot. |
 | Stealth: all construction delivery reporting | Stops construction depot progress, contribution totals, and CargoDepot delivery reporting. |
 
@@ -36,6 +36,9 @@ The plugin warns in the status/error path if the running EDMC version is below t
 | Setting | Effect |
 |---|---|
 | Overlay Theme | Chooses tracker text colors for the in-game HUD and popout. The popout window chrome stays EDMC-dark. |
+| Overlay Format | **Breakdown** (default) shows Need, Ship, and optional carrier columns. **Simplified** shows Purchase after subtracting ship and selected carrier cargo from remaining need, stopping at zero. Applies to both HUD and popout. |
+| Row Highlight Opacity | Alternating commodity row shading from **0%** (hidden) to **100%** (opaque), default **8%**. Applies to both formats and output modes when settings are saved. |
+| Reset and show Popout Tracker | Activates popout mode, centers it on EDMC's display, restores it from hidden/minimized state, and brings it to the front. |
 | Overlay dependency | Shows whether EDMCModernOverlay is installed for the in-game HUD path. Popout Tracker does not require it. |
 | Install overlay fonts | Installs the bundled Oxanium font into EDMCModernOverlay and applies the compatibility setup. |
 
@@ -46,13 +49,19 @@ The main EDMC tab also has overlay controls:
 | Enable Overlay | Enables the build tracker row and HUD output. |
 | Popout Tracker | Opens the same tracker layout in an EDMC-dark secondary window. Hidden while Enable Overlay is active. |
 | Always On | Keeps the HUD visible while undocked. Hidden in popout mode. |
-| Search | Allows typing a system name instead of using the current system. |
+| Search | For remote builds, check this, enter the build system's name in the textbox above Select Build Project, then click the build-project refresh button. With Search off, refresh uses your current in-game system. |
+| Build-project refresh button | Reloads active builds for the current or searched system and clears the selection; select a project or Track All afterward. |
 | Select Build Project | Chooses one active build project or Track All. |
-| Enable Carrier Tracking | Adds the FC column and carrier footer behavior. |
+| Enable Carrier Tracking | Adds carrier deltas/footer information in Breakdown; subtracts selected carrier cargo from Purchase in Simplified. |
 | Fleet Carrier dropdown | Chooses All linked carriers or one callsign. |
 | Carrier refresh button | Reloads selected carrier cargo, or every linked carrier when All is selected. |
+| Show Completed Commodities | Saved checkbox below carrier tracking. Restores covered categories and cached zero-need rows in either format; otherwise fully stocked categories are hidden. |
+| Select Plan Site / plan-site refresh | Loads plans for linking in your current journal system, regardless of Search. A successful refresh also replaces the tracker build list with that system's active builds. |
+| Edit Carrier Manifest | Opens the linked-carrier cargo editor. Saving replaces the carrier's commodity totals on RavenColonial. |
 
-The popout remembers its last window position, resizes when tracker content changes, and includes a title-bar copy button. The copy format is designed for Discord code blocks: it omits the Ship column, the "trips in this ship" row, and FC jump-timer rows, while keeping FC deficit text when available.
+Search loads active build projects; it does not populate unlinked `plan` sites for remote linking. View unlinked plans remotely on the RavenColonial website. See the [remote lookup steps](Build-Tracker-Overlay#view-builds-remotely-while-traveling).
+
+The popout remembers reachable window positions, recenters off-screen positions after display changes, resizes when content changes, and includes a title-bar copy button. Discord copy omits the Ship column, ship-trip and jump-timer rows. **Breakdown** keeps FC deficit text when available. **Simplified** keeps Purchase, which already accounts for your local ship cargo, and has no FC deficit/capacity footer.
 
 ## Where Settings Are Saved
 

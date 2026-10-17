@@ -2,7 +2,7 @@
 
 This page is a practical summary of the RavenColonial routes this plugin uses or documents. For the full inferred OpenAPI reference, see the repository document:
 
-https://github.com/Fenris159/ravencolonial_edmc/blob/main/docs/RavenColonial_API_Reference.md
+[RavenColonial API Reference](https://github.com/Fenris159/ravencolonial_edmc/blob/main/docs/RavenColonial_API_Reference.md)
 
 ## Base URL
 
@@ -36,7 +36,7 @@ Important distinction:
 |---|---|---|
 | `GET` | `/api/system/{id64}/{marketId}` | Resolve active or completed project at current dock context. |
 | `GET` | `/api/v2/system/{id64}/architect` | Determine architect behavior for plan-location refresh. |
-| `GET` | `/api/v2/system/{id64}/sites` | Load plan rows and live link safety checks. |
+| `GET` | `/api/v2/system/{nameOrNum}/sites` | Plan-site refresh/link preflight use the current system's id64. Build-project refresh uses current id64 or, with Search enabled, the typed system name, and keeps active build rows. |
 | `PATCH` | `/api/v2/system/{nameOrNum}/sites/{siteId}` | Targeted completed-site repair for fields such as `marketId` or `name`. |
 
 ## Fleet Carrier Routes
@@ -47,6 +47,7 @@ Important distinction:
 | `GET` | `/api/cmdr/{cmdr}/active` | Include active-project `linkedFC` market IDs in cargo update eligibility. |
 | `GET` | `/api/fc/{marketId}` | Manual or guarded overlay manifest refresh. |
 | `PATCH` | `/api/fc/{marketId}/cargo` | Apply signed cargo deltas when cargo moves in or out of eligible carriers. |
+| `POST` | `/api/fc/{marketId}/cargo` | Replace the full cargo manifest with absolute totals, including saves from Edit Carrier Manifest. |
 
 ## Commander Routes
 
@@ -66,7 +67,7 @@ Important distinction:
 }
 ```
 
-For Fleet Carrier PATCH, values are signed deltas.
+For Fleet Carrier PATCH, values are signed deltas. For full-manifest POST, values are absolute non-negative totals; removed commodities can be sent as zero, rather than negative deltas.
 
 ### Depot Sync Project Patch
 

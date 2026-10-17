@@ -7,10 +7,15 @@ This page explains where each visible value comes from and which actions write t
 | Overlay value | Source |
 |---|---|
 | Build name/system/type | RavenColonial project data. |
-| Need | RavenColonial project commodities, or live journal depot remaining need when docked at the matching project. |
+| Need (Breakdown) | Selected project's cached commodities, fetched from RavenColonial and updated by depot journal data for that matching build. |
 | Ship | Local EDMC commander ship cargo state from journal/CAPI tracking. |
-| FC | Local Fleet Carrier manifest cache, seeded from RavenColonial and updated by journal deltas. |
-| Capacity footer | Local owner capacity cache from CAPI or CarrierStats style data. |
+| FC's / callsign (Breakdown) | Local Fleet Carrier manifest cache, seeded from RavenColonial and updated by journal deltas; displayed as stock minus need. |
+| Purchase (Simplified) | Remaining need minus local ship cargo and selected carrier stock, stopping at zero. Unknown required carrier manifests show sync. |
+| Capacity footer (Breakdown) | Local owner capacity cache from CAPI or CarrierStats style data; one selected carrier outside Track All. |
+
+Project demand is isolated by build ID. Docking at project A updates A's entry without replacing the needs of selected project B. Track All sums active entries from the tracked project cache, including when only the popout is enabled; it does not require a Modern Overlay renderer.
+
+**Show Completed Commodities** controls visibility, not server completion: by default fully stocked categories and zero-need rows are hidden. Restoring them uses rows retained in the cache. Simplified's footer still totals remaining construction need, which can exceed Purchase because available cargo still needs delivering.
 
 ## What Comes From the Journal
 
@@ -22,7 +27,7 @@ Important events:
 |---|---|
 | `LoadGame` | Commander and ship context. |
 | `Docked` / `Location` | Dock context, station, market ID, repair eligibility. |
-| `Cargo` | Commander cargo state and squadron cargo resync behavior. |
+| `Cargo` | Commander ship cargo state; it does not infer Squadron Carrier manifest changes. |
 | `MarketBuy` / `MarketSell` | Ship cargo and Fleet Carrier cargo delta handling. |
 | `CargoTransfer` | Transfers between ship and Fleet Carrier. |
 | `ColonisationConstructionDepot` | Authoritative remaining construction need. |
@@ -75,6 +80,8 @@ The body is a commodity delta map. Positive values add to the carrier; negative 
 
 Eligibility is built from profile-linked carriers plus active-project linked carriers.
 
+The deliberate **Edit Carrier Manifest** action uses `POST /api/fc/{marketId}/cargo` with absolute totals to replace the full manifest. A successful save also replaces the local carrier cache. This is separate from the signed deltas sent by journal-driven PATCH updates.
+
 ## Fleet Carrier Cargo Reads
 
 Initial linked carrier data can come from:
@@ -109,12 +116,20 @@ Project details:
 GET /api/project/{buildId}
 ```
 
-Plan-location refresh:
+Plan-site refresh always uses your current journal system, irrespective of Search:
 
 ```text
 GET /api/v2/system/{id64}/architect
 GET /api/v2/system/{id64}/sites
 ```
+
+The separate build-project refresh uses the sites route with either the current system's id64 (**Search** off) or the typed, URL-encoded system name (**Search** on):
+
+```text
+GET /api/v2/system/{nameOrNum}/sites
+```
+
+It keeps active build rows, not unlinked `plan` rows. For a remote system, enable Search, enter its name, refresh beside **Select Build Project**, then select a project or Track All to fetch project details. A successful plan-site refresh also replaces the build list with the current system's rows. See [remote lookup](Build-Tracker-Overlay#view-builds-remotely-while-traveling).
 
 Link worker safety checks use fresh live reads before `PUT /api/project`.
 

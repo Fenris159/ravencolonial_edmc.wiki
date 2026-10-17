@@ -4,6 +4,8 @@ RavenColonial EDMC connects EDMarketConnector to RavenColonial so commanders can
 
 This wiki is organized by what you are trying to do in-game.
 
+**Looking up your builds while traveling?** Enable **Search**, type the system containing your projects, then click refresh beside **Select Build Project** and select a project or **Track All**. Without Search, refresh uses your current in-game system. **Select Plan Site** refresh is always for the current system; Search lists active builds, while unlinked plans can be viewed remotely on the RavenColonial website. See [remote lookup steps](Build-Tracker-Overlay#view-builds-remotely-while-traveling).
+
 ## Start Here
 
 - [Getting Started](Getting-Started) - install requirements, API key, first launch, and basic setup.
@@ -14,9 +16,9 @@ This wiki is organized by what you are trying to do in-game.
 ## Player Guides
 
 - [Build Project Workflow](Build-Project-Workflow) - create, link, open, and update construction projects from EDMC.
-- [Plan Locations and Linking](Plan-Locations-and-Linking) - how the plan-location dropdown works and why it is system-scoped.
-- [Build Tracker Overlay and Popout](Build-Tracker-Overlay) - the Need, Ship, and FC table in-game or in an EDMC popout window.
-- [Track All Overlay Mode](Track-All-Overlay-Mode) - aggregate every refreshed active build project.
+- [Plan Locations and Linking](Plan-Locations-and-Linking) - current-system plan linking and how it differs from remote build lookup.
+- [Build Tracker Overlay and Popout](Build-Tracker-Overlay) - remote Search, Breakdown and Simplified formats, and commodity visibility.
+- [Track All Tracker Mode](Track-All-Overlay-Mode) - aggregate every refreshed active build project in the HUD or popout.
 - [Fleet Carrier Cargo Tracking](Fleet-Carrier-Cargo-Tracking) - linked carriers, active-project carriers, local caches, and manual manifest refresh.
 
 ## Reference
@@ -26,15 +28,15 @@ This wiki is organized by what you are trying to do in-game.
 
 ## Current Release
 
-Current plugin version: **1.8.1**
+Current stable plugin version: **[1.8.3](https://github.com/Fenris159/ravencolonial_edmc/releases/tag/v1.8.3)** (September 28, 2026).
 
-Main v1.8.1 focus:
+Current behavior through v1.8.3:
 
-- **EDMC version advisory** warns when EDMC is below the tested minimum, **6.1.2**, or matches a known-incompatible version.
-- **Safer custom auto-update** downloads and validates updates into a disabled staging folder, then promotes them during EDMC shutdown after plugin resources are released.
-- **Release digest verification** checks GitHub SHA-256 asset metadata when GitHub provides it.
-- **Windows lock handling** retries short-lived folder rename failures and keeps the live plugin folder untouched when staging or shutdown backup rename cannot start.
-- **Supported data paths** use EDMC-supported commander and CAPI hooks, remove the redundant unsupported Companion `/squadron` fetch, and keep squadron carrier tracking journal-driven through linked `marketId` and `squadronBank`.
-- **Shutdown-safe UI scheduling** routes worker-thread UI callbacks through guarded Tk scheduling so shutdown/destroyed widgets do not produce updater or overlay crashes.
+- **Overlay Format** selects **Breakdown** (Need, Ship, and optional carrier columns) or **Simplified** (Purchase after ship and selected carrier stock) for both the HUD and popout.
+- **Show Completed Commodities** restores stocked categories and cached zero-need commodities; **Row Highlight Opacity** adjusts alternating row shading.
+- **Project selection and Track All** use the matching project caches, including Track All in popout mode without EDMCModernOverlay.
+- **Popout recovery** checks saved positions against connected displays and provides **Reset and show Popout Tracker** in settings.
+- **Portable controls and layout** improve Linux window dragging, search-row placement, table spacing, and localized footer wrapping.
+- **Create Build Project** includes **Tier 3: Dodec Starport** and its Dodec, Quint truss, and Dec truss models.
 
 For full release history, see the repository [CHANGELOG.md](https://github.com/Fenris159/ravencolonial_edmc/blob/main/CHANGELOG.md).

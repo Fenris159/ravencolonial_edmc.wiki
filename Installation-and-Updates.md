@@ -2,9 +2,7 @@
 
 ## Recommended Install
 
-Use the latest release from:
-
-https://github.com/Fenris159/ravencolonial_edmc/releases
+Use the latest stable [GitHub release](https://github.com/Fenris159/ravencolonial_edmc/releases).
 
 Download the plugin ZIP asset, not the GitHub source archive. The ZIP should contain a top-level `RavenColonial_EDMC` folder.
 
@@ -65,7 +63,7 @@ Settings:
 When auto-update is off and a newer release exists, the plugin shows an update banner with:
 
 - **Go to Download** - opens the GitHub release page.
-- **Auto-Update** - installs the update from inside EDMC.
+- **Auto-Update** - downloads and stages the update from inside EDMC; installation completes during shutdown/restart.
 - **Dismiss** - hides the banner for the current session.
 
 ## Auto-Update Safety

@@ -38,6 +38,8 @@ Before creating:
 4. Open the create dialog.
 5. Choose construction type, model, and project name.
 
+The construction-type list includes **Tier 3: Dodec Starport**, with **Dodec**, **Quint truss**, and **Dec truss** models.
+
 The create payload includes:
 
 - system and market context
@@ -47,16 +49,16 @@ The create payload includes:
 - remaining commodity need
 - maximum need total
 
-## Link Build Location
+## Link Build Site
 
-Use **Link Build Location** when a RavenColonial plan location already exists and you are docked at the matching construction site.
+Use **Link Build Site** when a RavenColonial plan location already exists and you are docked at the matching construction site. The plan picker is labeled **Select Plan Site**.
 
 Typical flow:
 
 1. Dock at the construction ship.
-2. Press plan-location refresh.
+2. Press refresh beside **Select Plan Site** to load plans for your current in-game system.
 3. Choose the correct plan location.
-4. Use **Link Build Location**.
+4. Use **Link Build Site**.
 5. The plugin creates the active project using the plan row plus the live depot snapshot.
 
 The link worker performs live safety checks before it writes:
@@ -64,6 +66,12 @@ The link worker performs live safety checks before it writes:
 - the selected plan row must still be in `plan` status
 - the dock location must not already have an active or completed project record
 - the selected plan row must have enough data to create the build project
+
+## View Builds While Traveling
+
+For a system you are not currently in, enable **Enable Overlay** or **Popout Tracker**, check **Search**, type the system containing your builds, then click refresh beside **Select Build Project**. Choose a project or **Track All** after the refresh. Use **Always On** to keep the in-game HUD visible while undocked.
+
+Search changes the tracker lookup only. It does not change the system used by **Select Plan Site**, Create, or Link; creating and linking still require the matching dock and depot snapshot. Search lists active build projects, while unlinked `plan` sites can be viewed remotely on the RavenColonial website. See [Plan Locations and Linking](Plan-Locations-and-Linking).
 
 ## How Remaining Need Updates
 

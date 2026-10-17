@@ -7,13 +7,15 @@ Use it when you want one combined shopping or hauling view for a system instead 
 ## How to Use Track All
 
 1. Check **Enable Overlay** or **Popout Tracker**.
-2. Refresh build projects for the current system or searched system.
+2. For your current system, leave **Search** off and refresh beside **Select Build Project**. While traveling elsewhere, check **Search**, type the system containing your builds, then use that same build-project refresh button.
 3. Open **Select Build Project**.
 4. Choose **Track All**.
 
 Track All appears as the first selectable row after the placeholder when active build projects exist.
 
-Track All works in both output modes. **Enable Overlay** draws the table through EDMCModernOverlay; **Popout Tracker** draws the same aggregate table in the EDMC-dark popout window.
+Track All works in both output modes. **Enable Overlay** draws the table through EDMCModernOverlay; **Popout Tracker** builds and draws the same aggregate without requiring EDMCModernOverlay. For a HUD visible while undocked, enable **Always On**.
+
+Search returns active builds, not unlinked `plan` sites. **Select Plan Site** refresh always uses your current in-game system and can replace the tracker list with that system's build rows. For remote tracking, follow the [Search workflow](Build-Tracker-Overlay#view-builds-remotely-while-traveling).
 
 ## What It Aggregates
 
@@ -22,9 +24,12 @@ Track All:
 - fetches full details for each active project in the refreshed list
 - sums remaining commodity needs
 - excludes completed projects
-- merges assignment information where available
 - combines linked Fleet Carriers from all tracked projects
 - deduplicates carriers by `marketId`
+
+Assignment markers are available in single-project mode; the Track All aggregate does not merge per-project commander assignments.
+
+Both tracker formats work with Track All. **Breakdown** shows combined Need, your Ship, and optional carrier deltas. **Simplified** calculates Purchase from the combined need, subtracting your ship cargo once and the selected carrier stock. **Show Completed Commodities** restores covered categories and cached zero-need rows in either format.
 
 ## Carrier Tracking in Track All
 
@@ -42,18 +47,19 @@ Track All does not continuously poll RavenColonial.
 
 It refreshes when:
 
-- you press the overlay refresh button
-- you select Track All after a project-list refresh
-- the plan-location refresh also returns build rows
+- you select Track All, including after a manual build-list refresh
+- the plan-site refresh replaces the build list while Track All remains selected
 - a qualifying construction-depot or Fleet Carrier undock event triggers a full Track All detail refresh
 
-While docked at a construction depot, local `ColonisationConstructionDepot` updates keep the current docked project fresh and rebuild the aggregate from cache.
+Manual refresh beside **Select Build Project** reloads the current or searched system's build list and clears the current selection. Select **Track All** again to fetch its project details and redraw the totals.
+
+While docked at a construction depot, local `ColonisationConstructionDepot` updates write to that build's cache entry and rebuild the aggregate from cache. Completion removes the matching project from the totals. Switching between a single project and Track All uses the latest selection even if an earlier fetch is still finishing.
 
 ## Why There Is No Background Polling
 
 Continuous polling can replace fresh local journal truth with older server data during active hauling. Track All is designed to combine explicit refreshes with local journal events instead.
 
-If another commander changes a project while you are elsewhere, press refresh when you want an immediate network update.
+If another commander changes a project while you are elsewhere, refresh the build list and select **Track All** again for an immediate network update. For a remote system, keep **Search** enabled with that system's name entered.
 
 ## Good Use Cases
 
@@ -67,4 +73,4 @@ Track All only knows about projects from the refreshed list. It does not search 
 
 ## Discord Copy in Popout Mode
 
-When Track All is shown in the popout, the title-bar copy button exports the aggregate tracker as a Discord-friendly fixed-width code block. The copied text omits the Ship column, the "trips in this ship" footer, and Fleet Carrier jump-timer rows, but keeps the FC deficit line when carrier data is available.
+When Track All is shown in the popout, the title-bar copy button exports the aggregate tracker as a Discord-friendly fixed-width code block. The copied text omits the Ship column, the "trips in this ship" footer, and Fleet Carrier jump-timer rows. **Breakdown** keeps the FC deficit line when carrier data is available; **Simplified** keeps Purchase, which already includes your local ship cargo in its calculation.

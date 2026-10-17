@@ -2,9 +2,33 @@
 
 Plan locations are RavenColonial site rows that exist before an active construction project is linked to an in-game construction dock.
 
+## Looking Up a System While Traveling
+
+**Plan-site refresh always uses your current in-game system. To look up active builds in another system, enable Search, type that system's name, and refresh beside Select Build Project.** Refresh does not automatically follow your home system, architect account, or previously selected project.
+
+For remote build tracking:
+
+1. Enable **Enable Overlay** or **Popout Tracker** on the main plugin tab.
+2. Check **Search**.
+3. Enter the system containing your builds in the system-name textbox above **Select Build Project**. Replace the placeholder with the actual system name; an empty Search cannot run.
+4. Click the refresh button beside **Select Build Project**.
+5. Choose a project or **Track All**. Manual build-list refresh clears the selection, so choose it again after refreshing.
+
+For the in-game HUD while traveling, enable **Always On** to keep it visible while undocked. The popout stays available as a normal window.
+
+Search lists active build projects, not unlinked sites still in `plan` status. To view those unlinked plans remotely, open the system on the [RavenColonial website](https://ravencolonial.com). Return to the matching construction dock to link a plan in EDMC.
+
+## Which Refresh Button to Use
+
+| Button beside | Lookup target | Result |
+|---|---|---|
+| **Select Plan Site** | Your current journal system, regardless of Search. | Available plan rows for linking, plus the current system's active build rows for the tracker. |
+| **Select Build Project** | Current journal system with Search off; the typed system name with Search on. | Active build projects for the tracker. |
+| **Fleet Carrier dropdown** | The selected carrier, or every linked carrier for **All**. | Cargo manifests only; does not look up plan sites or build systems. |
+
 ## What the Dropdown Shows
 
-The **Select Plan Location** dropdown is filled by the plan-location refresh button.
+The **Select Plan Site** dropdown is filled by its own refresh button.
 
 The plugin reads the current system context and asks RavenColonial for:
 
@@ -33,11 +57,11 @@ Plan-location refresh is intentionally scoped to the current system.
 
 If you refresh plan locations in one system, then change systems, the dropdown clears and requires another refresh. This prevents accidentally linking a project from a previous system into the current system.
 
-This behavior is separate from overlay build tracking. Overlay project rows are managed by the overlay refresh workflow.
+Tracker selection is separate and can remain on a remote project while you travel. A successful plan-site refresh also replaces the tracker's build list with rows from your current system. Use Search and the build-project refresh again when you want the remote system's list.
 
 ## Linking Safety Checks
 
-Before **Link Build Location** writes anything, the plugin checks live data again:
+Before **Link Build Site** writes anything, the plugin checks live data again:
 
 1. The selected plan row still exists.
 2. The selected plan row is still in `plan` status.
@@ -59,5 +83,7 @@ That keeps the RavenColonial active project aligned with the in-game constructio
 |---|---|
 | Please Refresh | No plan-location data has been loaded for the current system yet. |
 | No Orbitals | You are not the architect and there are no eligible orbital plan rows. |
-| No Plans Avail | No available plan rows were returned for this context. |
-| Build projects error | Legacy error text used by older builds; current overlay search failures should leave the dropdown on `Please Refresh` and show the popup instead. |
+| — choose site — / Create New | Architect refresh succeeded; choose a plan or create a new project. Create New remains available even if no plan rows exist. |
+| Plan sites error | Plan refresh could not run or the API request failed. Read the popup and use Copy Error Msg when reporting it. |
+
+If a refresh fails while you are out of the build system, check which button you used first. **Select Plan Site** is looking up the transit system you are currently in. For remote active builds, follow the Search steps above. For plan-site errors in the correct system, check commander context and the API error details in [Troubleshooting and Logs](Troubleshooting-and-Logs).
